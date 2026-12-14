@@ -13,6 +13,7 @@ import "@fontsource-variable/nunito";
 import "@fontsource/dela-gothic-one/latin.css";
 import "@fontsource/dela-gothic-one/cyrillic.css";
 import "./style.css";
+import { Confetti, useScrollReveals } from "./Motion";
 import { Party, type Plan } from "./Party";
 
 const programs = [
@@ -133,6 +134,7 @@ function Art() {
         alt="Девочка в праздничном колпаке обнимает малинового слона"
         fetchPriority="high"
       />
+      <Confetti/>
     </div>
   );
 }
@@ -253,6 +255,7 @@ function Planner({
   );
 }
 function App() {
+  useScrollReveals();
   const [plan, setPlan] = useState<Plan | null>(null);
   const [choice, set] = useState<string | null>(null);
   return (

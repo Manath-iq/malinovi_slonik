@@ -2,6 +2,7 @@
   box-sizing: border-box;
 }
 :root {
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
   --ink: #291948;
   --pink: #df155c;
   --violet: #6839df;
@@ -33,9 +34,11 @@ button {
     color 0.2s,
     background 0.2s;
 }
-button:hover,
-.call:hover {
-  transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  button:not(.confetti):hover,
+  .call:hover {
+    transform: translateY(-3px);
+  }
 }
 nav a:hover,
 article button:hover {
@@ -735,12 +738,73 @@ form .cta {
 }
 @media (prefers-reduced-motion: no-preference) {
   .story img {
-    animation: appear 0.32s ease-out;
+    animation: appear 0.32s var(--out);
   }
   @keyframes appear {
     from {
       opacity: 0.5;
       transform: rotate(0) scale(0.96);
+    }
+  }
+}
+.confetti {
+  display: none;
+  position: absolute;
+  left: 90%;
+  top: 36%;
+  width: 17%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.confetti i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7%;
+  height: 14%;
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+.confetti i:nth-child(3n + 1) {
+  width: 10%;
+  height: 10%;
+  border-radius: 50%;
+}
+.confetti i:nth-child(4n) {
+  width: 19%;
+  height: 19%;
+  clip-path: polygon(
+    50% 0,
+    62% 36%,
+    100% 50%,
+    62% 64%,
+    50% 100%,
+    38% 64%,
+    0 50%,
+    38% 36%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .confetti {
+    display: block;
+  }
+  .arrived {
+    animation: arrive 500ms var(--out) backwards;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @media (min-width: 760px) {
+    article.arrived:nth-child(2) {
+      animation-delay: 50ms;
+    }
+    article.arrived:nth-child(3) {
+      animation-delay: 100ms;
     }
   }
 }
